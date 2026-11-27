@@ -3,11 +3,14 @@
 # ⚓ KadalAI
 ### Offline-to-Harbor Coastal Safety & Harvest Intelligence System
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel)](https://kadalai-web.vercel.app/)
 [![Built with React](https://img.shields.io/badge/Frontend-React_19_+_Vite-0284c7?style=for-the-badge&logo=react)](https://react.dev/)
 [![Firebase](https://img.shields.io/badge/Backend-Firebase_Firestore_+_Auth-f59e0b?style=for-the-badge&logo=firebase)](https://firebase.google.com/)
 [![Offline First](https://img.shields.io/badge/Architecture-Offline--First_Edge_Sync-16a34a?style=for-the-badge)](#offline-to-harbor-architecture)
 
 **Zero-signal maritime safety triage and seaweed/catch logging for small-scale coastal fishing and harvesting vessels.**
+
+[🚀 Try the Live Demo](https://kadalai-web.vercel.app/)
 
 </div>
 
@@ -61,4 +64,22 @@ Small-scale coastal boats and seaweed harvesters operate in **zero-connectivity 
 │  │  Auth: Anonymous Device UID   │      │  • Fleet Harvest Overview  │  │
 │  └───────────────────────────────┘      └────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📄 Firestore Document Schema (`field_logs`)
+
+Each boat report submitted in [App.jsx](web/src/App.jsx) is stored in the `field_logs` collection (queued locally in IndexedDB when offline and synced automatically when online):
+
+```json
+{
+  "boatName": "Boat-04 (Vallikavu)",
+  "rawNote": "20 kg seaweed collected near south reef, strong wind starting and engine heating up",
+  "catchSummary": "20 kg seaweed",
+  "dangerLevel": "HIGH",
+  "safetyTip": "Reduce speed immediately, secure gear, and head toward nearest safe cove/harbor.",
+  "inferenceSource": "ON_DEVICE_LOCAL",
+  "createdAt": "<Firestore serverTimestamp>"
+}
 ```
